@@ -129,6 +129,7 @@ void TIM5_IRQHandler(void)
  */
 void TIM3_IRQHandler(void)
 {
+    port_system_systick_resume();
     TIM3->SR &= ~TIM_SR_UIF;
     port_simone_set_timeout_status(true);
 }

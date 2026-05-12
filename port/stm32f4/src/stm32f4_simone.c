@@ -54,8 +54,10 @@ void port_simone_set_timer_timeout(uint32_t duration_ms)
 
     TIM3->PSC = (uint32_t)psc_val;
     TIM3->ARR = (uint32_t)arr_val;
+    TIM3->DIER |= TIM_DIER_UIE;
     TIM3->EGR |= TIM_EGR_UG;
     TIM3->SR &= ~TIM_SR_UIF;
+    NVIC_ClearPendingIRQ(TIM3_IRQn);
     simone_hw.flag_timer_timeout = false;
 
     NVIC_EnableIRQ(TIM3_IRQn);

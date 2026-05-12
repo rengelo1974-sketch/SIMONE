@@ -586,7 +586,7 @@ static fsm_trans_t fsm_trans_simone[] = {
     {SLEEP_WHILE_PLAYBACK, check_no_activity, SLEEP_WHILE_PLAYBACK, do_sleep_playback},
 
     /* Fin de tabla */
-    {-1, NULL, -1, NULL} puta 
+    {-1, NULL, -1, NULL}
 };
 
 /**
